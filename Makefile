@@ -92,7 +92,7 @@ health:
 # unpinned <nixpkgs> makes the check drift as the channel moves, which turns it
 # into a source of false failures rather than false passes. Bump NIXPKGS_REV
 # deliberately, in its own commit, after re-running `make nix-vendor-hash`.
-NIXPKGS_REV ?= 643809054d65fdd466a63e3155b8c498cb483c04
+NIXPKGS_REV ?= f5c082a40f7571c266e74e80ae2e68aadd8a9fc7
 NIXPKGS_URL ?= github:NixOS/nixpkgs/$(NIXPKGS_REV)
 
 # A flake ref reduced to its nixpkgs package set. `getFlake` resolves and locks

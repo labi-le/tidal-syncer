@@ -55,7 +55,7 @@ env:
   # against the host's revision or it drifts into false alarms as the channel
   # moves. Mirrors NIXPKGS_REV in the Makefile; bump both together, in their own
   # commit, then re-run `make nix-vendor-hash`.
-  NIXPKGS_REV: 643809054d65fdd466a63e3155b8c498cb483c04
+  NIXPKGS_REV: f5c082a40f7571c266e74e80ae2e68aadd8a9fc7
 
 jobs:
   gate:
