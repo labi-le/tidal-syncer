@@ -39,12 +39,15 @@ jobs:
             # Matching on name alone therefore covers both, and `context` is
             # not a field this command accepts. The `state` fallback is kept
             # only as belt-and-braces; the observed shapes always set bucket.
+            # gh pr checks exits non-zero while any check is pending or red;
+            # under the runner's `set -e` that would abort the poll instead of
+            # letting it wait for the heal, so the status is read best-effort.
             state=$(gh pr checks "$PR_URL" \
               --json name,bucket,state --jq "
                 map(select(.name == \"$CHECK\"))
                 | .[0]
                 | (.bucket // (if .state == \"SUCCESS\" then \"pass\"
-                               elif .state then \"fail\" else \"absent\" end))")
+                               elif .state then \"fail\" else \"absent\" end))" || true)
             case "$state" in
               pass)
                 echo "check '$CHECK' is green" >> "$GITHUB_STEP_SUMMARY"
