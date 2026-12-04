@@ -84,6 +84,10 @@ tidal_syncer_favorites 5
 # TYPE tidal_syncer_tracks_by_genre gauge
 tidal_syncer_tracks_by_genre{genre="Metal"} 1
 tidal_syncer_tracks_by_genre{genre="Rock"} 2
+# HELP tidal_syncer_tracks_by_artist Number of downloaded tracks per album-artist.
+# TYPE tidal_syncer_tracks_by_artist gauge
+tidal_syncer_tracks_by_artist{artist="Korn"} 1
+tidal_syncer_tracks_by_artist{artist="Tool"} 1
 # HELP tidal_syncer_distinct_artists Number of distinct album-artists with at least one downloaded track.
 # TYPE tidal_syncer_distinct_artists gauge
 tidal_syncer_distinct_artists 2
@@ -94,6 +98,7 @@ tidal_syncer_library_scrape_error 0
 	if err := testutil.CollectAndCompare(c, strings.NewReader(want),
 		"tidal_syncer_favorites",
 		"tidal_syncer_tracks_by_genre",
+		"tidal_syncer_tracks_by_artist",
 		"tidal_syncer_distinct_artists",
 		"tidal_syncer_library_scrape_error",
 	); err != nil {

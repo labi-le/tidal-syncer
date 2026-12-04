@@ -3,7 +3,7 @@
     "list": []
   },
   "editable": true,
-  "description": "TIDAL library size, sync health, quality mix and top genres from the tidal-syncer daemon.",
+  "description": "TIDAL library size, sync health, quality mix and top genres and artists from the tidal-syncer daemon.",
   "graphTooltip": 0,
   "schemaVersion": 39,
   "tags": [
@@ -558,6 +558,42 @@
           "refId": "A",
           "expr": "tidal_syncer_build_info",
           "legendFormat": "{{version}} · {{commit}}",
+          "instant": true,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${datasource}"
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "bargauge",
+      "title": "Top artists",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 24
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${datasource}"
+      },
+      "options": {
+        "displayMode": "gradient",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "topk(12, tidal_syncer_tracks_by_artist)",
+          "legendFormat": "{{artist}}",
           "instant": true,
           "datasource": {
             "type": "prometheus",
