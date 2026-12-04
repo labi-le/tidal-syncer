@@ -34,6 +34,7 @@ type LibraryCollector struct {
 	tracks      *prometheus.Desc
 	byQuality   *prometheus.Desc
 	byGenre     *prometheus.Desc
+	byArtist    *prometheus.Desc
 	favorites   *prometheus.Desc
 	permanent   *prometheus.Desc
 	albums      *prometheus.Desc
@@ -62,6 +63,11 @@ func NewLibraryCollector(q StatsQuerier, musicRoot string) *LibraryCollector {
 			namespace+"_tracks_by_genre",
 			"Number of downloaded tracks tagged with each genre.",
 			[]string{"genre"}, nil,
+		),
+		byArtist: prometheus.NewDesc(
+			namespace+"_tracks_by_artist",
+			"Number of downloaded tracks per album-artist.",
+			[]string{"artist"}, nil,
 		),
 		favorites: prometheus.NewDesc(
 			namespace+"_favorites",
@@ -101,6 +107,7 @@ func (c *LibraryCollector) Describe(ch chan<- *prometheus.Desc) {
 	ch <- c.tracks
 	ch <- c.byQuality
 	ch <- c.byGenre
+	ch <- c.byArtist
 	ch <- c.favorites
 	ch <- c.permanent
 	ch <- c.albums
@@ -151,7 +158,7 @@ func (c *LibraryCollector) collectCounts(ch chan<- prometheus.Metric, counts sto
 
 func (c *LibraryCollector) collectFacets(ch chan<- prometheus.Metric, facets []store.TrackFacet) {
 	genres := make(map[string]int)
-	artists := make(map[string]struct{})
+	artists := make(map[string]int)
 	for _, f := range facets {
 		for genre := range strings.SplitSeq(f.Genre, genreSeparator) {
 			if g := strings.TrimSpace(genre); g != "" {
@@ -159,11 +166,14 @@ func (c *LibraryCollector) collectFacets(ch chan<- prometheus.Metric, facets []s
 			}
 		}
 		if a := albumArtist(f.Path, c.musicRoot); a != "" {
-			artists[a] = struct{}{}
+			artists[a]++
 		}
 	}
 	for genre, n := range genres {
 		ch <- prometheus.MustNewConstMetric(c.byGenre, prometheus.GaugeValue, float64(n), genre)
+	}
+	for artist, n := range artists {
+		ch <- prometheus.MustNewConstMetric(c.byArtist, prometheus.GaugeValue, float64(n), artist)
 	}
 	ch <- prometheus.MustNewConstMetric(c.artists, prometheus.GaugeValue, float64(len(artists)))
 }
