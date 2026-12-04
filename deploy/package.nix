@@ -36,7 +36,7 @@ buildGo126Module (finalAttrs: {
     ];
   };
 
-  vendorHash = "sha256-onjRyNSFHTxnuy0qD4YeRxBJnOXJF8z1kcinoqBGwW8=";
+  vendorHash = "sha256-1w3yJHK20lXdawAP8+8W+M15YtIEAqhDxxhbNc9dp4M=";
 
   # The sole `package main` in the tree. `go install ./cmd` therefore names the
   # binary after its directory, hence the rename in postInstall.
